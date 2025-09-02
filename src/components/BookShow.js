@@ -1,40 +1,47 @@
-import {useState} from "react";
-import BookEdit from "./BookEdit";
+import { useState } from 'react';
+import BookEdit from './BookEdit';
+import useBooksContext from '../hooks/use-books-context';
+// import BooksContext from '../context/books';
 
+function BookShow({ book }) {
+  const [showEdit, setShowEdit] = useState(false);
+  const { deleteBookById } = useBooksContext();
 
-function BookShow({book,onDelete,onEdit}){
-const[showEdit,setShowEdit]=useState(false);
+  const handleDeleteClick = () => {
+    deleteBookById(book.id);
+  };
 
-    const handleDeleteClick = () => {
-        onDelete(book.id);
-    }
+  const handleEditClick = () => {
+    setShowEdit(!showEdit);
+  };
 
-    const handleEditClick = () => {
-        setShowEdit(!showEdit);
-    }
+  const handleSubmit = () => {
+    setShowEdit(false);
+  };
 
-    const handleSubmit = (id,newTitle) => {
-        setShowEdit(false);
-        onEdit(id,newTitle);
-    }
+  let content = (
+    <div>
+      <h3>{book.title}</h3>
+    </div>
+  );
+  if (showEdit) {
+    content = <BookEdit onSubmit={handleSubmit} book={book} />;
+  }
 
-    let content=<div><h3>{book.title}</h3></div>
-    if(showEdit){
-        content=(<BookEdit onSubmit={handleSubmit}  book={book} />)
-    }
-
-    return (
-        <div className="book-show">
-            <img src={`https://picsum.photos/seed/${book.id}/200/300`} alt="books" />
-            <div>{content}</div>
-            <div className="actions">
-                <button className="delete" onClick={handleDeleteClick}>Delete</button>
-                <button className="edit" onClick={handleEditClick}>Edit</button>
-
-
-            </div>
-        </div>
-    )
+  return (
+    <div className="book-show">
+      <img src={`https://picsum.photos/seed/${book.id}/200/300`} alt="books" />
+      <div>{content}</div>
+      <div className="actions">
+        <button className="delete" onClick={handleDeleteClick}>
+          Delete
+        </button>
+        <button className="edit" onClick={handleEditClick}>
+          Edit
+        </button>
+      </div>
+    </div>
+  );
 }
 
 export default BookShow;

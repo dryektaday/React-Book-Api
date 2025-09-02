@@ -1,22 +1,20 @@
 import BookShow from './BookShow';
-import { useContext } from 'react';
-import BooksContext from '../context/books';
 
-function BookList({ books, onDelete, onEdit }) {
-  const { count, incrementCount } = useContext(BooksContext);
+import useBooksContext from '../hooks/use-books-context';
+
+function BookList() {
+  const { books } = useBooksContext();
+  // const { books } = useContext(BooksContext);
+
+  // const renderBooks = books.map(book) => {
+  //   return <BookShow key={book.id} book={book} />;
+  // };
 
   const renderBooks = books.map((book) => {
-    return (
-      <BookShow onEdit={onEdit} onDelete={onDelete} key={book.id} book={book} />
-    );
+    return <BookShow key={book.id} book={book} />;
   });
-  return (
-    <div className="book-list">
-      {count}
-      <button onClick={incrementCount}></button>
-      {renderBooks}
-    </div>
-  );
+
+  return <div className="book-list">{renderBooks}</div>;
 }
 
 export default BookList;
